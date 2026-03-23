@@ -28,8 +28,8 @@ class Window(QWidget):
         self.btnIniciar.clicked.connect(self.iniciar)
 
         # crar subprocesos
-        self.pLiebre = SubProceso(self.imgLiebre,500)
-        self.pTortuga = SubProceso(self.imgTortuga,500)
+        self.pLiebre = SubProceso(self.imgLiebre, 500)
+        self.pTortuga = SubProceso(self.imgTortuga, 500)
 
         #conectar señales 
         self.pLiebre.actualizar.connect(self.moveLiebre)
