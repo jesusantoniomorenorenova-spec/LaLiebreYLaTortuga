@@ -10,10 +10,14 @@ class SubProceso(QThread):
     actualizar = pyqtSignal(int, int)
 
 
-    def __int__(self, label, tiempo):
-        super().__int__()
+    def __init__(self, label, tiempo , tipo):
+        super().__init__()
+        self.tipo = tipo
         self.label = label
         self.tiempo = tiempo
+        
+        self.contador = 0
+        
 
     def run(self):
         while True:
@@ -21,11 +25,23 @@ class SubProceso(QThread):
             y = self.label.y()
 
             #programar la logica de la carrera aqui
+        
+            if x < 550 and y < 300:
+                x+= 10
+            elif y < 300:
+                y += 10
+            elif x != 10 and self.tipo == "tortuga":
+                x-=10
+            elif x != 400 and self.tipo == "liebre":
+                x-=10 
+            elif self.contador == 400 and self.tipo == "liebre" and x != 10:
+                x -= 10 
 
-            if x < 550:
-                x +- 10
-            else:
-                y +-10
+                
+
+                    
 
             self.actualizar.emit(x,y)
             time.sleep(self.tiempo / 1000.0)
+            self.contador +=1
+            print(f"Tipo{ self.tipo} - {self.contador}")

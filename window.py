@@ -17,10 +17,16 @@ class Window(QWidget):
 
         # imagen tortuga
         self.imgTortuga = QLabel(self)
-        self.imgTortuga.setPixmap(QPixmap("./img/toruga.png"))
+        self.imgTortuga.setPixmap(QPixmap("./img/tortuga.png"))
         self.imgTortuga.setScaledContents(True)
         self.imgTortuga.resize(100,100)
         self.imgTortuga.move(10, 150)
+
+        self.imgMeta= QLabel(self)
+        self.imgMeta.setPixmap(QPixmap("./img/meta.png"))
+        self.imgMeta.setScaledContents(True)
+        self.imgMeta.resize(100,100)
+        self.imgMeta.move(10,300)
 
         # Boton iniciar
         self.btnIniciar = QPushButton("Iniciar",self)
@@ -28,12 +34,12 @@ class Window(QWidget):
         self.btnIniciar.clicked.connect(self.iniciar)
 
         # crar subprocesos
-        self.pLiebre = SubProceso(self.imgLiebre, 500)
-        self.pTortuga = SubProceso(self.imgTortuga, 500)
+        self.pLiebre = SubProceso(self.imgLiebre, 10, "liebre")
+        self.pTortuga = SubProceso(self.imgTortuga, 30, "tortuga")
 
         #conectar señales 
-        self.pLiebre.actualizar.connect(self.moveLiebre)
-        self.pTortuga.actualizar.connect(self.moveTortuga)
+        self.pLiebre.actualizar.connect(self.moverLiebre)
+        self.pTortuga.actualizar.connect(self.moverTortuga)
 
     def iniciar(self):
         if self.btnIniciar.text() == "Iniciar":
